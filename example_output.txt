@@ -1,0 +1,60 @@
+==================================================
+Linux Security Scanner Report
+==================================================
+Security Score: 45/100
+
+[PASS] Root User Check
+Severity: LOW
+Message: Scanner is not running as root.
+--------------------------------------------------
+[FAIL] Firewall Check
+Severity: MEDIUM
+Message: UFW firewall is not active.
+--------------------------------------------------
+[PASS] World Writable /tmp Check
+Severity: LOW
+Message: /tmp is world-writable and protected with sticky bit.
+--------------------------------------------------
+[FAIL] SSH Root Login Check
+Severity: HIGH
+Message: SSH root login may be enabled. Set PermitRootLogin no.
+--------------------------------------------------
+[FAIL] SSH Password Authentication Check
+Severity: MEDIUM
+Message: SSH password authentication may be enabled. Prefer SSH keys.
+--------------------------------------------------
+[PASS] UID 0 User Check
+Severity: LOW
+Message: No extra UID 0 users found.
+--------------------------------------------------
+[PASS] Sudo Users Check
+Severity: LOW
+Message: Users with sudo access: sander
+--------------------------------------------------
+[PASS] Login Shell Users Check
+Severity: LOW
+Message: Users with login shells: root, sander
+--------------------------------------------------
+[PASS] SUID Binary Check
+Severity: LOW
+Message: Found 9 SUID binaries: /usr/bin/sudo.ws, /usr/bin/passwd, /usr/bin/chfn, /usr/bin/mount, /usr/bin/su
+--------------------------------------------------
+[PASS] World Writable Home Files Check
+Severity: LOW
+Message: No world-writable files found in /home.
+--------------------------------------------------
+
+==================================================
+SUMMARY
+==================================================
+HIGH:   1
+MEDIUM: 2
+LOW:    0
+
+RECOMMENDATIONS
+--------------------------------------------------
+- UFW firewall is not active.
+- SSH root login may be enabled. Set PermitRootLogin no.
+- SSH password authentication may be enabled. Prefer SSH keys.
+
+JSON report saved to: reports/security_report_2026-06-24_16-02-19.json
